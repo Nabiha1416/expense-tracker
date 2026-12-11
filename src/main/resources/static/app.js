@@ -1,7 +1,13 @@
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 const message = document.getElementById("message");
+const authSection = document.getElementById("auth-section");
+const expenseSection = document.getElementById("expense-section");
 
+function showExpenses() {
+    authSection.style.display = "none";
+    expenseSection.style.display = "block";
+}
 async function signup() {
     const response = await fetch("/api/auth/signup", {
         method: "POST",
@@ -32,6 +38,7 @@ async function login() {
         const data = await response.json();
         localStorage.setItem("token", data.token);
         message.textContent = "Logged in!";
+        showExpenses();
     } else {
         message.textContent = "Login failed. Check your username and password.";
     }
