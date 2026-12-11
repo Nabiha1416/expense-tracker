@@ -18,5 +18,24 @@ async function signup() {
         message.textContent = "Signup failed. That username may be taken.";
     }
 }
+async function login() {
+    const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            username: usernameInput.value,
+            password: passwordInput.value
+        })
+    });
 
+    if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem("token", data.token);
+        message.textContent = "Logged in!";
+    } else {
+        message.textContent = "Login failed. Check your username and password.";
+    }
+}
+
+document.getElementById("login-btn").addEventListener("click", login);
 document.getElementById("signup-btn").addEventListener("click", signup);
