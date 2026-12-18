@@ -46,3 +46,11 @@ async function login() {
 
 document.getElementById("login-btn").addEventListener("click", login);
 document.getElementById("signup-btn").addEventListener("click", signup);
+function logout() {
+    localStorage.removeItem("token");
+    authSection.style.display = "block";
+    expenseSection.style.display = "none";
+    message.textContent = "";
+}
+
+document.getElementById("logout-btn").addEventListener("click", logout);
