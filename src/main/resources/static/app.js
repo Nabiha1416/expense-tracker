@@ -69,3 +69,26 @@ async function loadExpenses() {
         list.appendChild(li);
     });
 }
+async function addExpense() {
+    const token = localStorage.getItem("token");
+    const response = await fetch("/api/expenses", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            title: document.getElementById("title").value,
+            amount: document.getElementById("amount").value,
+            category: document.getElementById("category").value,
+            expenseDate: document.getElementById("expense-date").value
+        })
+    });
+    if (response.ok) {
+        loadExpenses();
+    } else {
+        alert("Could not add the expense.");
+    }
+}
+
+document.getElementById("add-btn").addEventListener("click", addExpense);
