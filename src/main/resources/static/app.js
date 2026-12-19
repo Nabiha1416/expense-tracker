@@ -66,9 +66,14 @@ async function loadExpenses() {
     data.content.forEach(expense => {
         const li = document.createElement("li");
         li.textContent = expense.title + " - ₹" + expense.amount + " (" + expense.category + ", " + expense.expenseDate + ")";
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => deleteExpense(expense.id));
+        li.appendChild(deleteBtn);
         list.appendChild(li);
     });
 }
+
 async function addExpense() {
     const token = localStorage.getItem("token");
     const response = await fetch("/api/expenses", {
@@ -89,6 +94,15 @@ async function addExpense() {
     } else {
         alert("Could not add the expense.");
     }
+}
+
+async function deleteExpense(id) {
+    const token = localStorage.getItem("token");
+    await fetch("/api/expenses/" + id, {
+        method: "DELETE",
+        headers: { "Authorization": "Bearer " + token }
+    });
+    loadExpenses();
 }
 
 document.getElementById("add-btn").addEventListener("click", addExpense);
