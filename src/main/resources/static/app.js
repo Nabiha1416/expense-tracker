@@ -54,3 +54,18 @@ function logout() {
 }
 
 document.getElementById("logout-btn").addEventListener("click", logout);
+
+async function loadExpenses() {
+    const token = localStorage.getItem("token");
+    const response = await fetch("/api/expenses", {
+        headers: { "Authorization": "Bearer " + token }
+    });
+    const data = await response.json();
+    const list = document.getElementById("expense-list");
+    list.innerHTML = "";
+    data.content.forEach(expense => {
+        const li = document.createElement("li");
+        li.textContent = expense.title + " - ₹" + expense.amount + " (" + expense.category + ", " + expense.expenseDate + ")";
+        list.appendChild(li);
+    });
+}
