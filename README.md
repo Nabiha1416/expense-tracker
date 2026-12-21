@@ -3,6 +3,10 @@
 A REST API for tracking personal expenses, built with Java, Spring Boot and PostgreSQL.
 
 ## Live Demo
+**Website:** https://expense-tracker-eftk.onrender.com
+
+![App screenshot](docs/screenshot.png)
+
 API: https://expense-tracker-eftk.onrender.com
 
 Note: this runs on a free server that sleeps when idle, so the first request can take up to a minute to wake up. After that it responds quickly.
