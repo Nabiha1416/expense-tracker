@@ -96,6 +96,10 @@ async function addExpense() {
     });
     if (response.ok) {
         loadExpenses();
+        document.getElementById("title").value = "";
+        document.getElementById("amount").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("expense-date").value = "";
     } else {
         alert("Could not add the expense.");
     }
