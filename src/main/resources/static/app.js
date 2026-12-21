@@ -7,6 +7,7 @@ const expenseSection = document.getElementById("expense-section");
 function showExpenses() {
     authSection.style.display = "none";
     expenseSection.style.display = "block";
+    loadExpenses();
 }
 async function signup() {
     const response = await fetch("/api/auth/signup", {
