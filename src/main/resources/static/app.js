@@ -60,6 +60,10 @@ async function loadExpenses() {
     const response = await fetch("/api/expenses", {
         headers: { "Authorization": "Bearer " + token }
     });
+    if (response.status === 401) {
+        logout();
+        return;
+    }
     const data = await response.json();
     const list = document.getElementById("expense-list");
     list.innerHTML = "";
@@ -106,3 +110,6 @@ async function deleteExpense(id) {
 }
 
 document.getElementById("add-btn").addEventListener("click", addExpense);
+if (localStorage.getItem("token")) {
+    showExpenses();
+}
