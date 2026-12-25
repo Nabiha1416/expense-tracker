@@ -8,6 +8,7 @@ function showExpenses() {
     authSection.style.display = "none";
     expenseSection.style.display = "block";
     loadExpenses();
+    loadSummary();
 }
 async function signup() {
     const response = await fetch("/api/auth/signup", {
@@ -79,6 +80,27 @@ async function loadExpenses() {
     });
 }
 
+async function loadSummary() {
+    const token = localStorage.getItem("token");
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const response = await fetch("/api/expenses/summary?year=" + year + "&month=" + month, {
+        headers: { "Authorization": "Bearer " + token }
+    });
+    if (!response.ok) {
+        return;
+    }
+    const data = await response.json();
+    const list = document.getElementById("summary-list");
+    list.innerHTML = "";
+    data.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item.category + ": ₹" + item.total;
+        list.appendChild(li);
+    });
+}
+
 async function addExpense() {
     const token = localStorage.getItem("token");
     const response = await fetch("/api/expenses", {
@@ -96,6 +118,7 @@ async function addExpense() {
     });
     if (response.ok) {
         loadExpenses();
+        loadSummary();
         document.getElementById("title").value = "";
         document.getElementById("amount").value = "";
         document.getElementById("category").value = "";
@@ -112,6 +135,7 @@ async function deleteExpense(id) {
         headers: { "Authorization": "Bearer " + token }
     });
     loadExpenses();
+    loadSummary();
 }
 
 document.getElementById("add-btn").addEventListener("click", addExpense);
