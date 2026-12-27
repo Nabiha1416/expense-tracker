@@ -27,3 +27,15 @@ input {
 #expense-section input {
     width: 120px;
 }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.brand-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f3d2e;
+}
