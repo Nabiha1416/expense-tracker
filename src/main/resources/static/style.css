@@ -7,7 +7,7 @@ body {
 }
 
 button {
-    background: #4f46e5;
+    background: #14573f;
     color: white;
     border: none;
     padding: 6px 12px;
@@ -38,4 +38,17 @@ input {
     font-size: 28px;
     font-weight: 700;
     color: #0f3d2e;
+}
+button:hover {
+    background: #0f3d2e;
+}
+.hero h1 {
+    font-size: 40px;
+    color: #0f3d2e;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #555;
+    margin-bottom: 28px;
 }
