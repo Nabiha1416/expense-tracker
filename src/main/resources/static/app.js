@@ -4,6 +4,8 @@ const message = document.getElementById("message");
 const authSection = document.getElementById("auth-section");
 const expenseSection = document.getElementById("expense-section");
 
+let categoryChart;
+
 function showExpenses() {
     authSection.style.display = "none";
     expenseSection.style.display = "block";
@@ -97,6 +99,7 @@ async function loadSummary() {
         total = total + item.total;
     }
     document.getElementById("month-total").textContent = "₹" + total;
+    drawChart(data);
     const list = document.getElementById("summary-list");
     list.innerHTML = "";
     data.forEach(item => {
@@ -105,7 +108,25 @@ async function loadSummary() {
         list.appendChild(li);
     });
 }
+function drawChart(data) {
+    const labels = data.map(item => item.category);
+    const amounts = data.map(item => item.total);
 
+    if (categoryChart) {
+        categoryChart.destroy();
+    }
+
+    categoryChart = new Chart(document.getElementById("category-chart"), {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: amounts,
+                backgroundColor: ["#14573f", "#5fd6a6", "#b8f5da", "#0f3d2e", "#8fe3c0"]
+            }]
+        }
+    });
+}
 async function addExpense() {
     const token = localStorage.getItem("token");
     const response = await fetch("/api/expenses", {
