@@ -92,6 +92,11 @@ async function loadSummary() {
         return;
     }
     const data = await response.json();
+    let total = 0;
+    for (const item of data) {
+        total = total + item.total;
+    }
+    document.getElementById("month-total").textContent = "₹" + total;
     const list = document.getElementById("summary-list");
     list.innerHTML = "";
     data.forEach(item => {
