@@ -83,3 +83,17 @@ button:hover {
     max-width: 320px;
     margin: 16px auto;
 }
+#expense-list {
+    list-style: none;
+    padding: 0;
+}
+
+#expense-list li {
+    background: white;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
