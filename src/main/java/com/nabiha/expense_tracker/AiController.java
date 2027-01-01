@@ -41,7 +41,10 @@ public class AiController {
 
         Map<String, Object> body = Map.of(
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
-                "generationConfig", Map.of("responseMimeType", "application/json")
+                "generationConfig", Map.of(
+                        "responseMimeType", "application/json",
+                        "thinkingConfig", Map.of("thinkingLevel", "low")
+                )
         );
 
         String url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";

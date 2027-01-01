@@ -185,7 +185,7 @@ async function fillWithAI() {
     document.getElementById("amount").value = data.amount;
     document.getElementById("category").value = data.category;
     document.getElementById("expense-date").value = data.expenseDate;
-    aiMessage.textContent = "Check the details, then press Add.";
+    document.getElementById("ai-text").value = "";
 }
 
 document.getElementById("ai-btn").addEventListener("click", fillWithAI);
