@@ -176,6 +176,10 @@ async function fillWithAI() {
         },
         body: JSON.stringify({ text: text })
     });
+    if (response.status === 429) {
+        aiMessage.textContent = "Today's free AI limit is used up. Please fill in the form yourself.";
+        return;
+    }
     if (!response.ok) {
         aiMessage.textContent = "Could not read that. Try again or fill the form yourself.";
         return;
@@ -186,6 +190,7 @@ async function fillWithAI() {
     document.getElementById("category").value = data.category;
     document.getElementById("expense-date").value = data.expenseDate;
     document.getElementById("ai-text").value = "";
+    aiMessage.textContent = "Check the details, then press Add.";
 }
 
 document.getElementById("ai-btn").addEventListener("click", fillWithAI);

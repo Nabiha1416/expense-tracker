@@ -1,12 +1,13 @@
 package com.nabiha.expense_tracker;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
@@ -59,10 +60,14 @@ public class AiController {
                     .retrieve()
                     .body(Map.class);
         } catch (RestClientResponseException e) {
+            System.out.println("Gemini error " + e.getStatusCode() + ": " + e.getResponseBodyAsString());
+            if (e.getStatusCode().value() == 429) {
+                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "The free AI limit for today is used up.");
+            }
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "The AI service is busy. Please try again in a moment.");
         }
-        List<Map<String, Object>> candidates = (List<Map<String, Object>>) response.get("candidates");
         System.out.println("Gemini call took " + (System.currentTimeMillis() - start) + " ms");
+        List<Map<String, Object>> candidates = (List<Map<String, Object>>) response.get("candidates");
         Map<String, Object> content = (Map<String, Object>) candidates.get(0).get("content");
         List<Map<String, Object>> parts = (List<Map<String, Object>>) content.get("parts");
         return (String) parts.get(0).get("text");
