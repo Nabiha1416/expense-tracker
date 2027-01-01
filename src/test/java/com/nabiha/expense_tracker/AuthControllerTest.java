@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 import java.util.Optional;
+
 @ExtendWith(MockitoExtension.class)
 class AuthControllerTest {
 
@@ -28,14 +29,13 @@ class AuthControllerTest {
         JwtService jwtService = new JwtService("this-is-a-test-secret-key-with-at-least-32-characters");
         controller = new AuthController(userRepository, passwordEncoder, jwtService);
     }
+
     @Test
     void signupSavesUserWithHashedPassword() {
-        AppUser user = new AppUser();
-        user.setUsername("nabiha");
-        user.setPassword("test1234");
+        SignupRequest request = new SignupRequest("nabiha", "test1234");
         when(userRepository.existsByUsername("nabiha")).thenReturn(false);
 
-        controller.signup(user);
+        controller.signup(request);
 
         ArgumentCaptor<AppUser> captor = ArgumentCaptor.forClass(AppUser.class);
         verify(userRepository).save(captor.capture());
@@ -43,18 +43,18 @@ class AuthControllerTest {
         assertNotEquals("test1234", stored);
         assertTrue(passwordEncoder.matches("test1234", stored));
     }
+
     @Test
     void signupWithExistingUsernameIsRejected() {
-        AppUser user = new AppUser();
-        user.setUsername("nabiha");
-        user.setPassword("test1234");
+        SignupRequest request = new SignupRequest("nabiha", "test1234");
         when(userRepository.existsByUsername("nabiha")).thenReturn(true);
 
-        ResponseStatusException ex = assertThrows(ResponseStatusException.class, () -> controller.signup(user));
+        ResponseStatusException ex = assertThrows(ResponseStatusException.class, () -> controller.signup(request));
 
         assertEquals(HttpStatus.CONFLICT, ex.getStatusCode());
         verify(userRepository, never()).save(any());
     }
+
     @Test
     void loginWithCorrectPasswordReturnsToken() {
         AppUser stored = new AppUser();
@@ -70,6 +70,7 @@ class AuthControllerTest {
 
         assertNotNull(result.get("token"));
     }
+
     @Test
     void loginWithWrongPasswordIsRejected() {
         AppUser stored = new AppUser();

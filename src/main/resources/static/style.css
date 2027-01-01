@@ -104,3 +104,8 @@ button:hover {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     margin: 16px 0;
 }
+#expense-section #ai-text {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}

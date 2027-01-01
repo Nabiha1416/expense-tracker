@@ -23,11 +23,13 @@ public class AuthController {
 
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, String> signup(@Valid @RequestBody AppUser user) {
-        if (userRepository.existsByUsername(user.getUsername())) {
+    public Map<String, String> signup(@Valid @RequestBody SignupRequest request) {
+        if (userRepository.existsByUsername(request.username())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already taken");
         }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        AppUser user = new AppUser();
+        user.setUsername(request.username());
+        user.setPassword(passwordEncoder.encode(request.password()));
         userRepository.save(user);
         return Map.of("message", "User registered successfully");
     }

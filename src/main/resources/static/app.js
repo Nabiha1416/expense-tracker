@@ -163,7 +163,32 @@ async function deleteExpense(id) {
     loadExpenses();
     loadSummary();
 }
+async function fillWithAI() {
+    const token = localStorage.getItem("token");
+    const text = document.getElementById("ai-text").value;
+    const aiMessage = document.getElementById("ai-message");
+    aiMessage.textContent = "Thinking...";
+    const response = await fetch("/api/ai/parse", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ text: text })
+    });
+    if (!response.ok) {
+        aiMessage.textContent = "Could not read that. Try again or fill the form yourself.";
+        return;
+    }
+    const data = await response.json();
+    document.getElementById("title").value = data.title;
+    document.getElementById("amount").value = data.amount;
+    document.getElementById("category").value = data.category;
+    document.getElementById("expense-date").value = data.expenseDate;
+    aiMessage.textContent = "Check the details, then press Add.";
+}
 
+document.getElementById("ai-btn").addEventListener("click", fillWithAI);
 document.getElementById("add-btn").addEventListener("click", addExpense);
 if (localStorage.getItem("token")) {
     showExpenses();
