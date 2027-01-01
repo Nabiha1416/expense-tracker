@@ -48,7 +48,7 @@ public class AiController {
         );
 
         String url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
-
+        long start = System.currentTimeMillis();
         Map<String, Object> response;
         try {
             response = restClient.post()
@@ -62,6 +62,7 @@ public class AiController {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "The AI service is busy. Please try again in a moment.");
         }
         List<Map<String, Object>> candidates = (List<Map<String, Object>>) response.get("candidates");
+        System.out.println("Gemini call took " + (System.currentTimeMillis() - start) + " ms");
         Map<String, Object> content = (Map<String, Object>) candidates.get(0).get("content");
         List<Map<String, Object>> parts = (List<Map<String, Object>>) content.get("parts");
         return (String) parts.get(0).get("text");
