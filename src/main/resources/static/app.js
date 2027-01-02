@@ -167,7 +167,7 @@ async function fillWithAI() {
     const token = localStorage.getItem("token");
     const text = document.getElementById("ai-text").value;
     const aiMessage = document.getElementById("ai-message");
-    aiMessage.textContent = "Thinking...";
+    aiMessage.textContent = "Thinking... (this can take up to 20 seconds on the free tier)";
     const response = await fetch("/api/ai/parse", {
         method: "POST",
         headers: {
